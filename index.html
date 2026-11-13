@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const saved = localStorage.getItem("color-scheme");
+        if (saved) {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+          if (saved === 'dark') document.documentElement.classList.add('dark');
+          else if (saved === 'light') document.documentElement.classList.remove('dark');
+        } else {
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+          }
+        }
+        const savedLang = localStorage.getItem("app-lang") || "ar";
+        document.documentElement.lang = savedLang;
+        document.documentElement.dir = savedLang === "ar" ? "rtl" : "ltr";
+      } catch (e) {}
+    </script>
+    <title>QR Studio Pro - مولد باركود QR الاحترافي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='8' x='3' y='3' rx='1'/><rect width='8' height='8' x='13' y='3' rx='1'/><rect width='8' height='8' x='3' y='13' rx='1'/><rect width='3' height='3' x='6' y='6'/><rect width='3' height='3' x='15' y='6'/><rect width='3' height='3' x='6' y='15'/><path d='M14 14h3v3h-3z'/><path d='M17 17h3v3h-3z'/><path d='M20 14h.01'/><path d='M14 20h.01'/></svg>" />
+  </head>
+  <body class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
