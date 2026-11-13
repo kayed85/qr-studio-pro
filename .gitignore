@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 *.log
 .env
+release/
+*.dmg
+*.blockmap
+build/icon.iconset/

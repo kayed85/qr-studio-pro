@@ -1,14 +1,16 @@
 {
-  "name": "qrcodelink",
+  "name": "qr-studio-pro",
   "version": "1.0.0",
   "description": "Professional QR Code Generator & Analytics Suite like QR.io",
-  "main": "server.js",
+  "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "start": "node server.js",
-    "server": "node server.js"
+    "server": "node server.js",
+    "electron": "electron .",
+    "dist:mac": "npm run build && electron-builder --mac dmg --arm64"
   },
   "keywords": [
     "qr",
@@ -17,7 +19,7 @@
     "analytics",
     "dynamic-qr"
   ],
-  "author": "",
+  "author": "kayed85",
   "license": "MIT",
   "dependencies": {
     "cors": "^2.8.6",
@@ -33,7 +35,57 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.3.2",
+    "electron-builder": "^26.18.0",
     "tailwindcss": "^4.3.5",
     "vite": "^8.3.8"
+  },
+  "build": {
+    "appId": "com.kayed85.qrstudiopro",
+    "productName": "QR Studio Pro",
+    "copyright": "Copyright © 2026 kayed85",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "data/db.json",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "identity": null
+    },
+    "dmg": {
+      "title": "تثبيت QR Studio Pro",
+      "icon": "build/icon.icns",
+      "contents": [
+        {
+          "x": 130,
+          "y": 180,
+          "type": "file"
+        },
+        {
+          "x": 410,
+          "y": 180,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    }
   }
 }
