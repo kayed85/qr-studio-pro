@@ -6,3 +6,6 @@ release/
 *.dmg
 *.blockmap
 build/icon.iconset/
+
+# Generated PNG preview (icon.icns is the packaging icon)
+build/icon.png
